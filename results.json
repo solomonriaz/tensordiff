@@ -1,0 +1,38 @@
+[
+  {
+    "file_mb": 128,
+    "method": "tensordiff",
+    "seconds": 0.14,
+    "peak_mb": 86
+  },
+  {
+    "file_mb": 128,
+    "method": "load both",
+    "seconds": 0.09,
+    "peak_mb": 413
+  },
+  {
+    "file_mb": 512,
+    "method": "tensordiff",
+    "seconds": 0.37,
+    "peak_mb": 85
+  },
+  {
+    "file_mb": 512,
+    "method": "load both",
+    "seconds": 0.22,
+    "peak_mb": 1565
+  },
+  {
+    "file_mb": 1024,
+    "method": "tensordiff",
+    "seconds": 0.69,
+    "peak_mb": 86
+  },
+  {
+    "file_mb": 1024,
+    "method": "load both",
+    "seconds": 0.56,
+    "peak_mb": 3101
+  }
+]
