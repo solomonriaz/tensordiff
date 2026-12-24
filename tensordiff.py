@@ -124,10 +124,16 @@ def compare(old: str, new: str, prefix: str = "") -> list[Change]:
                 x = _numbers(x, a.dtype)
                 norm += float(np.nansum(x * x))
                 continue
-            x, y = _numbers(x, a.dtype), _numbers(y, b.dtype)
-            same = (x == y) | (np.isnan(x) & np.isnan(y))
-            with np.errstate(invalid="ignore"):
-                delta = np.where(same, 0.0, y - x)
+            if a.dtype == b.dtype and a.dtype[0] in "IU":
+                # Floats cannot tell large integers apart, and unsigned ones cannot overflow here.
+                same, p, q = x == y, x.astype("u8"), y.astype("u8")
+                delta = np.where(y > x, q - p, p - q).astype(np.float64)
+                x = _numbers(x, a.dtype)
+            else:
+                x, y = _numbers(x, a.dtype), _numbers(y, b.dtype)
+                same = (x == y) | (np.isnan(x) & np.isnan(y))
+                with np.errstate(invalid="ignore"):
+                    delta = np.where(same, 0.0, y - x)
             differ += len(x) - int(same.sum())
             gap += float(np.sum(delta * delta))
             norm += float(np.nansum(x * x))
