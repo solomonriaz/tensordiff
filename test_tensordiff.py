@@ -122,3 +122,15 @@ def test_a_prefix_can_be_ignored(tmp_path, base):
     both = save(tmp_path / "both", {"a": base["a"], "model.a": base["b"]})
     with pytest.raises(ValueError, match="share a name"):
         compare(old, both, "model.")
+
+
+def test_large_integers_are_compared_exactly(tmp_path):
+    low, high = -(2**63), 2**63 - 1
+    old = save(tmp_path / "old", {"ids": np.array([2**60, 5, low], "i8")})
+    new = save(tmp_path / "new", {"ids": np.array([2**60 + 1, 3, high], "i8")})
+    (change,) = compare(old, new)
+    assert (change.kind, change.share, change.largest) == ("changed", 1, 2.0**64)
+
+    near = save(tmp_path / "near", {"ids": np.array([2**60 + 1, 5, low], "i8")})
+    (change,) = compare(old, near)
+    assert (change.kind, change.share, change.largest) == ("changed", 1 / 3, 1)
